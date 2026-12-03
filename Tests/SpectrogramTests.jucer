@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT id="SpecTs" name="SpectrogramTests" projectType="consoleapp" useAppConfig="0" addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" version="0.1.0" companyName="Mangroove" bundleIdentifier="com.mangroove.spectrogram.tests" defines='JucePlugin_Name="Mangroove\ Spectrogram" JucePlugin_IsSynth=0 JucePlugin_WantsMidiInput=0 JucePlugin_ProducesMidiOutput=0 JucePlugin_IsMidiEffect=0 SPECTROGRAM_TESTS=1' cppLanguageStandard="20" displaySplashScreen="0">
+  <MAINGROUP id="f66958" name="SpectrogramTests">
+    <GROUP id="{17a8d0}" name="Source">
+<FILE id="65edba" name="Params.cpp" compile="1" resource="0" file="../Source/Params.cpp"/>
+<FILE id="97a01a" name="Params.h" compile="0" resource="0" file="../Source/Params.h"/>
+<FILE id="26f890" name="PluginEditor.cpp" compile="1" resource="0" file="../Source/PluginEditor.cpp"/>
+<FILE id="9980d5" name="PluginEditor.h" compile="0" resource="0" file="../Source/PluginEditor.h"/>
+<FILE id="257a6c" name="PluginProcessor.cpp" compile="1" resource="0" file="../Source/PluginProcessor.cpp"/>
+<FILE id="6f44f5" name="PluginProcessor.h" compile="0" resource="0" file="../Source/PluginProcessor.h"/>
+<GROUP id="{a9bfcb}" name="dsp">
+<FILE id="73886c" name="Analyser.cpp" compile="1" resource="0" file="../Source/dsp/Analyser.cpp"/>
+<FILE id="3fc672" name="Analyser.h" compile="0" resource="0" file="../Source/dsp/Analyser.h"/>
+<FILE id="45cba1" name="AudioTap.h" compile="0" resource="0" file="../Source/dsp/AudioTap.h"/>
+<FILE id="0a5406" name="FreqScale.h" compile="0" resource="0" file="../Source/dsp/FreqScale.h"/>
+</GROUP>
+<GROUP id="{b61a6d}" name="tests">
+<FILE id="088e0f" name="TestMain.cpp" compile="1" resource="0" file="../Source/tests/TestMain.cpp"/>
+</GROUP>
+<GROUP id="{7d5c00}" name="ui">
+<FILE id="13c287" name="LookAndFeel.cpp" compile="1" resource="0" file="../Source/ui/LookAndFeel.cpp"/>
+<FILE id="98e98c" name="LookAndFeel.h" compile="0" resource="0" file="../Source/ui/LookAndFeel.h"/>
+<FILE id="63b5cd" name="SpectrogramView.cpp" compile="1" resource="0" file="../Source/ui/SpectrogramView.cpp"/>
+<FILE id="be7b75" name="SpectrogramView.h" compile="0" resource="0" file="../Source/ui/SpectrogramView.h"/>
+<FILE id="202a1f" name="Theme.cpp" compile="1" resource="0" file="../Source/ui/Theme.cpp"/>
+<FILE id="4cd68c" name="Theme.h" compile="0" resource="0" file="../Source/ui/Theme.h"/>
+<GROUP id="{2b7442}" name="assets">
+<FILE id="e58414" name="Inter-Bold.ttf" compile="0" resource="1" file="../Source/ui/assets/Inter-Bold.ttf"/>
+<FILE id="a64808" name="Inter-SemiBold.ttf" compile="0" resource="1" file="../Source/ui/assets/Inter-SemiBold.ttf"/>
+<FILE id="73fdde" name="JetBrainsMono-Regular.ttf" compile="0" resource="1" file="../Source/ui/assets/JetBrainsMono-Regular.ttf"/>
+<GROUP id="{d2e4f4}" name="licenses">
+<FILE id="7ec65b" name="Inter-OFL.txt" compile="0" resource="1" file="../Source/ui/assets/licenses/Inter-OFL.txt"/>
+<FILE id="f39caa" name="JetBrainsMono-OFL.txt" compile="0" resource="1" file="../Source/ui/assets/licenses/JetBrainsMono-OFL.txt"/>
+</GROUP>
+</GROUP>
+</GROUP>
+    </GROUP>
+  </MAINGROUP>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors_headless" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_dsp" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_VST3_CAN_REPLACE_VST2="0" JUCE_WEB_BROWSER="0"
+               JUCE_USE_CURL="0"/>
+  <EXPORTFORMATS>
+    <XCODE_MAC targetFolder="Builds/MacOSX">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="SpectrogramTests"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="SpectrogramTests"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_audio_basics" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_core" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_dsp" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="../../../JUCE/modules"/>
+      </MODULEPATHS>
+    </XCODE_MAC>
+  </EXPORTFORMATS>
+</JUCERPROJECT>
