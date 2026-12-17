@@ -106,6 +106,7 @@ void SpectrogramView::resized()
     freqAxis = freqAxis.withBottom (plot.getBottom());
     colourBar = colourBar.withBottom (plot.getBottom());
     needsRender = true;
+    axesDirty = true;
 }
 
 void SpectrogramView::showReadoutAt (juce::Point<int> position)
@@ -344,6 +345,7 @@ void SpectrogramView::renderAll()
     }
 
     needsRender = false;
+    axesDirty = true;
     repaint();
 }
 
@@ -384,11 +386,22 @@ void SpectrogramView::tick()
         }
         else
         {
-            displayColumn += dt * rate;
+            // Keep a small cushion (about 60 ms) between what's shown and what's published, so a late block doesn't
+            // starve the display. Steer both ways: run a little slow when the cushion is thin, a little fast when it's
+            // fat. (Steering only one way let the cushion drain to nothing, and every late block showed as a stutter.)
+            const auto target = rate * 0.06;
             const auto lead = newest - displayColumn;
-            if (lead < 0.0)                 displayColumn = newest;
-            else if (lead > rate * 0.25)    displayColumn = newest - rate * 0.06;
-            else if (lead > rate * 0.06)    displayColumn += lead * 0.04;
+            if (lead > rate * 0.25)
+            {
+                displayColumn = newest - target;
+            }
+            else
+            {
+                const auto speed = juce::jlimit (0.75, 1.25, 1.0 + (lead - target) / (rate * 0.2));
+                displayColumn += dt * rate * speed;
+                if (displayColumn > newest)
+                    displayColumn = newest;
+            }
         }
 
         const auto before = paintedUpTo;
@@ -670,7 +683,10 @@ void SpectrogramView::drawTimeAxis (juce::Graphics& g)
             }
         }
     }
+}
 
+void SpectrogramView::drawPlayhead (juce::Graphics& g)
+{
     if (settings.mode == params::Mode::Wipe && imageW > 0)
     {
         // With nothing painted it waits at the very start.
@@ -777,6 +793,30 @@ void SpectrogramView::drawReadout (juce::Graphics& g)
     g.drawText (text, box, juce::Justification::centred, false);
 }
 
+void SpectrogramView::ensureAxesLayer()
+{
+    AxesKey key;
+    key.grid = getBool (params::grid);
+    key.notes = getBool (params::notes);
+    key.num = tap.timeSigNumerator.load (std::memory_order_relaxed);
+    key.den = tap.timeSigDenominator.load (std::memory_order_relaxed);
+    key.w = getWidth();
+    key.h = getHeight();
+    key.scale = juce::jmax (1.0f, renderScale);
+
+    if (! axesDirty && axesLayer.isValid() && key == axesKey)
+        return;
+
+    axesKey = key;
+    axesDirty = false;
+    axesLayer = juce::Image (juce::Image::ARGB, juce::roundToInt ((float) key.w * key.scale),
+                             juce::roundToInt ((float) key.h * key.scale), true);
+    juce::Graphics ag (axesLayer);
+    ag.addTransform (juce::AffineTransform::scale (key.scale));
+    drawFreqAxis (ag);
+    drawTimeAxis (ag);
+}
+
 void SpectrogramView::paint (juce::Graphics& g)
 {
     // Runs at the display rate, so the axes only redraw when something in them does.
@@ -788,11 +828,17 @@ void SpectrogramView::paint (juce::Graphics& g)
     if (clip.intersects (plot))
         drawImageLayer (g);
 
-    if (clip.intersects (freqAxis) || clip.intersects (plot))
-        drawFreqAxis (g);
-
-    if (clip.intersects (timeAxis) || clip.intersects (plot))
-        drawTimeAxis (g);
+    if (clip.intersects (freqAxis) || clip.intersects (timeAxis) || clip.intersects (plot))
+    {
+        ensureAxesLayer();
+        if (axesLayer.isValid())
+        {
+            juce::Graphics::ScopedSaveState save (g);
+            g.setImageResamplingQuality (juce::Graphics::lowResamplingQuality);
+            g.drawImageTransformed (axesLayer, juce::AffineTransform::scale (1.0f / axesKey.scale));
+        }
+        drawPlayhead (g);
+    }
 
     if (clip.intersects (colourBar.withBottom (getHeight())))
         drawColourBar (g);

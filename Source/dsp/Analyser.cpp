@@ -338,7 +338,7 @@ void AnalyserThread::start()
     numPoints = 0;
     currentRate = 0.0;
     tap.setActive (true);
-    startThread (juce::Thread::Priority::low);
+    startThread (juce::Thread::Priority::normal);
 }
 
 void AnalyserThread::stop()

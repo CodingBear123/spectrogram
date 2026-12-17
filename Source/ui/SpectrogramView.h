@@ -97,6 +97,8 @@ private:
     void drawImageLayer (juce::Graphics&);
     void drawFreqAxis (juce::Graphics&);
     void drawTimeAxis (juce::Graphics&);
+    void drawPlayhead (juce::Graphics&);
+    void ensureAxesLayer();
     void drawColourBar (juce::Graphics&);
     void drawReadout (juce::Graphics&);
 
@@ -134,6 +136,19 @@ private:
     juce::Point<int> hover { -1, -1 };
     double dragLoWarp = 0, dragHiWarp = 0;
     float dragFloor = 0, dragCeil = 0;
+
+    // Axes and grid only change with the settings, so they're drawn once into this image and blitted each frame
+    // (text layout every frame was the biggest cost in Scroll, where the whole plot repaints).
+    struct AxesKey
+    {
+        bool grid = false, notes = false;
+        int num = 0, den = 0, w = 0, h = 0;
+        float scale = 0.0f;
+        bool operator== (const AxesKey&) const = default;
+    };
+    juce::Image axesLayer;
+    AxesKey axesKey;
+    bool axesDirty = true;
 
     std::optional<juce::VBlankAttachment> vblank;
 

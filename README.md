@@ -49,8 +49,8 @@ and mouse gestures. It also has a CPU benchmark (`bench`) and renders screenshot
 
 Needs macOS, Xcode and JUCE 9 (with its Projucer).
 
-1. The look is shared with my other plugins: this project includes `../Shared/MangrooveStyle.h`, so that file must
-   sit in a `Shared` folder next to this repo's folder.
+1. The look is shared with my other plugins: this project includes `../Design/Code/MangrooveStyle.h`, so that file must
+   sit in a `Design` folder (the Mangroove design repo) next to this repo's folder.
 2. Open `Spectrogram.jucer` in the Projucer, set the JUCE modules path, and save. This writes `Builds/` and
    `JuceLibraryCode/`.
 3. Build:

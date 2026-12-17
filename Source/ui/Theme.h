@@ -2,7 +2,7 @@
 
 #include <JuceHeader.h>
 #include "../Params.h"
-#include "../../../Shared/MangrooveStyle.h"   // the look every Mangroove plugin shares
+#include "../../../Design/Code/MangrooveStyle.h"   // the look every Mangroove plugin shares
 
 namespace mangroove::spectro::ui
 {
